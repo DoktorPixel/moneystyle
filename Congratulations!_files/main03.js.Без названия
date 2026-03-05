@@ -1,0 +1,117 @@
+/***********************************************/
+// to show/hide modals
+/***********************************************/
+let spinCount = 0;
+
+function handleSpin() {
+    if (spinCount >= 3) return;
+    spinCount++;
+
+    $('.sweet-overlay').css('display','none');
+    $('#modal01, #modal02, #modal03, #modal04').removeClass('visible');
+
+    if (spinCount === 1) {
+        $('#spinBG').addClass('spinAround');
+        setTimeout(function () {
+            $('#modal02').addClass('visible');
+            $('.sweet-overlay').css('display','block');
+        }, 7500);
+    }
+
+    else if (spinCount === 2) {
+        $('#spinBG').removeClass('spinAround').addClass('spinAround2');
+        setTimeout(function () {
+            $('#modal03').addClass('visible');
+            $('.sweet-overlay').css('display','block');
+        }, 7500);
+    }
+
+    else if (spinCount === 3) {
+        $('#spinBG').removeClass('spinAround2').addClass('spinAround3');
+        setTimeout(function () {
+            $('#modal04').addClass('visible');
+            $('.sweet-overlay').css('display','block');
+        }, 7500);
+    }
+}
+
+
+/***********************************************/
+// get week day
+/***********************************************/
+/*
+function getWeekDay(){
+
+    const weekDay = document.getElementById('weekDay');
+
+    let dayNames = new Array("Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday");
+    let now = new Date();
+
+
+    today = dayNames[now.getDay()];
+    weekDay.innerText = today;
+} */
+
+
+/***********************************************/
+// timer
+/***********************************************/
+
+function countdown(){
+
+    let mins = parseInt(document.getElementById("mins").innerHTML);
+    let secs = parseInt(document.getElementById("hsecs").innerHTML);
+
+
+    if(mins!=0 && secs==0){
+        nmins = mins -1; nsecs = 59;
+    }
+    else if(mins!=0 || secs!=0){
+        nmins = mins; nsecs = secs - 1;
+    }
+    else if(mins==0 && secs==0){
+        nmins = mins; nsecs = secs;
+    }
+
+    document.getElementById("mins").innerHTML = nmins;
+    document.getElementById("hsecs").innerHTML = nsecs;
+
+    if(nsecs < 10) nsecs = "0" + nsecs;
+    document.getElementById("hsecs").innerHTML = nsecs;
+}
+
+/***********************************************/
+// events
+/***********************************************/
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const body = document.querySelector('body');
+    const modalButtonFirst = document.getElementById('modalButtonFirst');
+    const modalButtonSecond = document.getElementById('modalButtonSecond');
+
+
+    function clickListener(event) {
+      const button = event.target.closest('#modalButtonFirst, #modalButtonSecond');
+
+      if (button) {
+        handleSpin();
+      }
+    }
+
+    body.addEventListener('click', clickListener);
+})
+document.addEventListener("DOMContentLoaded", () => {
+  const osTypeElement = document.getElementById("typeOS");
+  if (!osTypeElement) return;
+
+  const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+  if (/android/i.test(userAgent)) {
+    osTypeElement.textContent = "Google Play";
+  } else if (/iPad|iPhone|iPod/i.test(userAgent) && !window.MSStream) {
+    osTypeElement.textContent = "App Store";
+  } else {
+    osTypeElement.textContent = "App Store";
+  }
+});
